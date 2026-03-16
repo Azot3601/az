@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOEX Portfolio Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>MOEX Portfolio Tracker</h1>
+      <p class="subtitle">Track your MOEX stocks, P/L, and performance against the index.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="portfolio">Portfolio</button>
+      <button class="tab" data-tab="metrics">Metrics</button>
+    </nav>
+
+    <main>
+      <section id="portfolio" class="tab-content active">
+        <div class="cards-grid">
+          <article class="card metric-card">
+            <h2>Total Portfolio Value</h2>
+            <p id="totalValue" class="metric-value">—</p>
+          </article>
+          <article class="card metric-card">
+            <h2>Daily P/L</h2>
+            <p id="dailyPnL" class="metric-value">—</p>
+          </article>
+          <article class="card metric-card">
+            <h2>All-time P/L</h2>
+            <p id="allTimePnL" class="metric-value">—</p>
+          </article>
+        </div>
+
+        <section class="card">
+          <h2>Add Security</h2>
+          <form id="addForm" class="add-form">
+            <div class="form-row">
+              <label for="tickerInput">Ticker</label>
+              <input id="tickerInput" name="ticker" placeholder="e.g. SBER" required />
+            </div>
+            <button type="button" id="fetchTickerBtn">Fetch Price</button>
+            <div id="quotePreview" class="quote-preview">Enter a ticker and fetch quote.</div>
+            <div class="form-row">
+              <label for="lotsInput">Lots owned</label>
+              <input id="lotsInput" name="lots" type="number" min="1" step="1" required />
+            </div>
+            <button type="submit">Add to Portfolio</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="table-header">
+            <h2>Your Positions</h2>
+            <button id="refreshBtn" class="secondary">Refresh prices</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Name</th>
+                  <th>Lots</th>
+                  <th>Lot size</th>
+                  <th>Current price</th>
+                  <th>Value</th>
+                  <th>Daily P/L</th>
+                  <th>All-time P/L</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="positionsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="metrics" class="tab-content">
+        <div class="card">
+          <h2>Performance Dashboard</h2>
+          <p id="compareSummary">Add at least one position to see analytics.</p>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Portfolio Value Over Time</h3>
+          <canvas id="portfolioChart"></canvas>
+        </div>
+
+        <div class="card chart-card">
+          <h3>MOEX Index (IMOEX) Over Same Period</h3>
+          <canvas id="indexChart"></canvas>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Relative Performance vs MOEX</h3>
+          <canvas id="relativeChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

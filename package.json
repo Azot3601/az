@@ -1,0 +1,14 @@
+{
+  "name": "moex-portfolio-tracker",
+  "version": "1.0.0",
+  "description": "Responsive MOEX portfolio tracker with analytics dashboard",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
